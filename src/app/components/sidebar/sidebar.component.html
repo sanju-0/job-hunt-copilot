@@ -1,0 +1,22 @@
+<div class="w-64 bg-white border-r p-4 flex flex-col">
+
+  <h2 class="text-lg font-semibold mb-6">🚀 Tools</h2>
+
+  <div class="space-y-3">
+
+    <button
+      *ngFor="let option of options"
+      (click)="select(option)"
+      class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-600 shadow-sm">
+
+      {{ option.label }}
+    </button>
+
+  </div>
+
+  <!-- Bottom branding -->
+  <div class="mt-auto text-xs text-gray-400 pt-6">
+    Built by Sanju ⚡
+  </div>
+
+</div>

@@ -1,0 +1,102 @@
+<div class="flex flex-col h-full bg-gray-50">
+
+  <!-- Chat Area -->
+  <div class="flex-1 overflow-y-auto p-6">
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="messages.length === 0"
+         class="h-full flex flex-col items-center justify-center text-center">
+
+      <h2 class="text-2xl font-semibold mb-3">
+        👋 Hi, I’m your Job Hunt Copilot
+      </h2>
+
+      <p class="text-gray-500 mb-8 max-w-md">
+        I help you crack interviews, improve your resume, and get referrals faster.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+
+        <button
+          (click)="sendPredefinedPrompt('Review my resume for SDE role')"
+          class="p-4 bg-white rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition">
+
+          📄 Resume Review
+        </button>
+
+        <button
+          (click)="sendPredefinedPrompt('Take my mock interview for DSA')"
+          class="p-4 bg-white rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition">
+
+          🎤 Mock Interview
+        </button>
+
+        <button
+          (click)="sendPredefinedPrompt('Top DSA questions for Amazon')"
+          class="p-4 bg-white rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition">
+
+          🧠 DSA Practice
+        </button>
+
+        <button
+          (click)="sendPredefinedPrompt('Write a referral message for me')"
+          class="p-4 bg-white rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition">
+
+          ✉️ Referral Message
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CHAT MESSAGES -->
+    <div *ngIf="messages.length > 0" class="space-y-4">
+
+      <div *ngFor="let msg of messages"
+           class="flex"
+           [ngClass]="msg.role === 'user' ? 'justify-end' : 'justify-start'">
+
+        <div
+          class="max-w-xl px-4 py-3 rounded-2xl text-sm leading-relaxed"
+          [ngClass]="msg.role === 'user' 
+            ? 'bg-blue-500 text-white shadow' 
+            : 'bg-white text-gray-800 shadow-sm'">
+
+          {{ msg.content }}
+        </div>
+
+      </div>
+
+      <!-- LOADING -->
+      <div *ngIf="loading" class="flex justify-start">
+        <div class="bg-white px-4 py-2 rounded-2xl text-sm text-gray-500 shadow-sm animate-pulse">
+          🤖 Thinking...
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- INPUT AREA -->
+  <div class="p-4 bg-white border-t flex items-center gap-3">
+
+    <input
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Ask about resume, DSA, interviews..."
+      class="flex-1 border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-blue-400"
+      autofocus
+    />
+
+    <button
+      (click)="sendMessage()"
+      [disabled]="loading"
+      class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-xl shadow disabled:opacity-50">
+
+      Send
+    </button>
+
+  </div>
+
+</div>
